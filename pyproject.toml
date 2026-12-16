@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reverse-bridge"
+version = "0.1.0"
+description = "A secure, extensible JSON bridge for reverse-engineering tools"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7,<3"]
+license = {text = "MIT"}
+authors = [{name = "Reverse Bridge contributors"}]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+reverse-bridge = "reverse_bridge.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["reverse_bridge*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
